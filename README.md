@@ -1,6 +1,12 @@
 # Movie Plot Genre Classification
 
-STINK3024 Machine Learning — Assignment 2
+**Course:** STINK3024 – Machine Learning
+
+**Academic Session:** Session I 2026/2027 (A261)
+
+**Assignment:** Assignment 2 – Machine Learning Model Development
+
+**Project Title:** Multilabel Movie Genre Classification Based on Movie Plot Summaries
 
 ## Prepared By
 
