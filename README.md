@@ -98,7 +98,7 @@ More details in [data/README.md](data/README.md).
 Per-genre threshold tuning was applied using the
 validation set to optimize Macro F1-score.
 
-## Results (original completed run)
+## Results
 | Model | Hamming Accuracy | Exact Match | Macro F1 | Micro F1 | Macro ROC-AUC | Validation Macro F1 |
 | --- | --- | --- | --- | --- | --- | --- |
 | DistilBERT + Logistic Regression | 0.817 | 0.3941 | 0.6076 | 0.6639 | 0.8567 | 0.6109 |
