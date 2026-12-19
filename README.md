@@ -52,19 +52,51 @@ flowchart TD
 
 More details in [data/README.md](data/README.md).
 
-## Models Used
+## Text Representation
 
-1. Logistic Regression – pretrained DistilBERT embeddings with Logistic Regression.
-2. Support Vector Machine (SVM) – pretrained DistilBERT embeddings with LinearSVC.
-3. DeBERTa – fine-tuned DeBERTa-v3-base for multilabel classification.
-4. RoBERTa – fine-tuned RoBERTa-base for multilabel classification.
-5. XLNet – fine-tuned XLNet-base-cased for multilabel classification.
+**DistilBERT Embedding (Logistic Regression and Linear SVC)**
 
-## Text representation and model selection
-DistilBERT frozen embeddings use 512-token adaptive windows, 64-token overlap, masked mean pooling and averaging across chunks. Logistic Regression uses independent label probabilities; Linear SVC uses maximum-margin label decisions. Both use binary relevance. DeBERTa, RoBERTa and XLNet are end-to-end multilabel classifiers with 256-token truncation: contextual representations from disentangled attention, optimized BERT pretraining and permutation language modeling, respectively. The original notebook cites Shaukat et al. (2025) and Kumar et al. (2023) as background; see its model-selection section and align with the group's literature review.
+- Pretrained DistilBERT model for contextual feature extraction.
+- Adaptive chunking with a maximum window size of 512 tokens.
+- 64-token overlap between consecutive chunks.
+- Masked mean pooling and chunk averaging to produce fixed-length embeddings.
+- Binary Relevance for independent multilabel genre classification.
 
-## Training and tuning
-Classical grid: C = 0.01, 0.1, 1; class weight = None or balanced. Transformers: learning rates 2e-5 and 3e-5, one trial epoch each and one additional epoch for the selected trial. All models tune per-genre thresholds on the same validation partition. Original selected classical configurations: C=0.01, balanced. All three selected transformer learning rates: 3e-5.
+**Transformer Fine-Tuning (DeBERTa, RoBERTa and XLNet)**
+
+- End-to-end fine-tuning using pretrained transformer models.
+- Maximum input length of 256 tokens.
+- Multilabel classification using sigmoid activation and Binary Cross-Entropy loss.
+
+## Model Selection
+
+| Model | Approach | Justification |
+|---|---|---|
+| Logistic Regression | Linear classification | Efficient and suitable for high-dimensional DistilBERT embeddings. |
+| Linear SVC | Maximum-margin classification | Effective for separating genre classes in high-dimensional feature spaces. |
+| DeBERTa | Transformer fine-tuning | Uses disentangled attention to capture contextual relationships. |
+| RoBERTa | Transformer fine-tuning | Uses optimized BERT pretraining to improve contextual text representation. |
+| XLNet | Transformer fine-tuning | Uses permutation-based language modelling to capture contextual dependencies. |
+
+## Training and Tuning
+
+**Logistic Regression and Linear SVC**
+
+- Hyperparameter search: Grid Search using a validation set.
+- Regularization parameter (C): 0.01, 0.1 and 1.
+- Class weight: None and Balanced.
+- Best parameters: C = 0.01 and class weight = Balanced.
+
+**DeBERTa, RoBERTa and XLNet**
+
+- Learning rate candidates: 2e-5 and 3e-5.
+- Batch size: 4.
+- Gradient accumulation steps: 4.
+- Training: One trial epoch per learning rate, followed by one additional epoch for the selected configuration.
+- Best learning rate: 3e-5 for all three models.
+
+Per-genre threshold tuning was applied using the
+validation set to optimize Macro F1-score.
 
 ## Results (original completed run)
 | Model | Hamming Accuracy | Exact Match | Macro F1 | Micro F1 | Macro ROC-AUC | Validation Macro F1 |
@@ -95,22 +127,42 @@ Accuracy means Hamming accuracy; exact match requires every label to match. DeBE
 
 ![Selected model confusion matrices](assets/figures/confusion_matrices.png)
 
-## Cross-validation
-Selected LR configuration: 3-fold multilabel stratified CV on the outer training partition; Macro F1 = 0.5855 ± 0.0044 at default thresholds. It is a fixed-configuration diagnostic, not nested CV of all five tuned pipelines.
+## Cross-Validation
+
+Three-fold multilabel stratified cross-validation was
+performed on the selected Logistic Regression
+configuration using the outer training partition
+and default classification thresholds.
+
+| Fold | Macro F1-score |
+|---|---:|
+| Fold 1 | 0.5820 |
+| Fold 2 | 0.5904 |
+| Fold 3 | 0.5840 |
+| **Mean** | **0.5855** |
+| Standard Deviation | 0.0044 |
+
+The low standard deviation indicates relatively
+consistent model performance across the three folds.
+
+Cross-validation was limited to the selected model
+due to computational constraints.
 
 ## Limitations & Future Work
 
-- **Class imbalance:** Drama and Comedy contain significantly more samples than Romance, Action and Thriller. Future work could explore weighted loss functions or multilabel resampling techniques.
+- **Moderate model performance:** The five models achieved Macro F1-scores ranging from 59.31% to 61.07%, while Exact Match Accuracy ranged from 39.30% to 47.35%. This indicates that the models still struggle to predict all correct genres simultaneously.
 
-- **Input length limitation:** DeBERTa, RoBERTa and XLNet process a maximum of 256 tokens, potentially losing important information from longer movie plots. Longer input sequences or chunk-based processing could improve text coverage.
+- **Class imbalance:** Drama and Comedy have significantly more samples than other genres. Romance and Thriller recorded relatively low F1-scores across all models. Future work could explore weighted loss functions or multilabel resampling techniques.
 
-- **Overlapping genres:** Some movie plots contain similar characteristics across multiple genres, making accurate classification challenging. Label correlation modelling could improve multilabel predictions.
+- **Input length limitation:** DeBERTa, RoBERTa and XLNet are limited to 256 input tokens, potentially losing important information from longer movie plots. Longer input sequences or chunk-based processing could improve genre prediction.
 
-- **Limited hyperparameter tuning:** Computational constraints restricted the number of parameter configurations and training epochs. Future experiments could explore a wider search space and longer fine-tuning.
+- **Overlapping genres:** Movies may contain similar characteristics across multiple genres, making accurate classification challenging. Future work could explore label correlation modelling.
 
-- **Limited genre coverage:** Only five major genres were selected. Future work could extend the classification to additional movie genres.
+- **Computational constraints:** Limited computational resources restricted hyperparameter exploration and training epochs. More extensive tuning and longer fine-tuning could potentially improve model performance.
 
-- **Limited cross-validation:** Three-fold cross-validation was performed only on the selected Logistic Regression configuration. Future studies could apply cross-validation across all five models.
+- **Limited genre coverage:** Only five major genres were selected for classification. Future studies could extend the dataset to include additional movie genres.
+
+- **Limited cross-validation:** Three-fold cross-validation was performed only on the selected Logistic Regression configuration. Future work could apply cross-validation across all five models for a more comprehensive evaluation.
 
 ## How to Run
 
@@ -127,7 +179,14 @@ Selected LR configuration: 3-fold multilabel stratified CV on the outer training
 
 Required libraries are listed in [requirements.txt](requirements.txt).
 
-The completed notebook with original results is also available in the [notebooks](notebooks/) folder.
+**Note:** For easier execution, the complete implementation
+is available in
+[00_full_original_with_outputs.ipynb](notebooks/00_full_original_with_outputs.ipynb).
+
+The notebook contains all training procedures, evaluation
+metrics and visualizations from the completed experiment.
+The existing results can be viewed directly on GitHub
+without retraining the models.
 
 ## Results
 
