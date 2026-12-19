@@ -188,7 +188,7 @@ metrics and visualizations from the completed experiment.
 The existing results can be viewed directly on GitHub
 without retraining the models.
 
-## Results
+## Output Files
 
 The [results/](results/) folder contains model performance metrics, hyperparameter tuning results, per-genre F1-scores and cross-validation results extracted from the completed notebook.
 
