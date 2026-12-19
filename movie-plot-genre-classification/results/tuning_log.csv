@@ -1,0 +1,19 @@
+Model,Parameters,Validation Macro F1,Learning Rate,Training Loss
+DistilBERT + Logistic Regression,"{'classifier__estimator__C': 0.01, 'classifier__estimator__class_weight': None}",0.556403,,
+DistilBERT + Logistic Regression,"{'classifier__estimator__C': 0.01, 'classifier__estimator__class_weight': 'balanced'}",0.58714,,
+DistilBERT + Logistic Regression,"{'classifier__estimator__C': 0.1, 'classifier__estimator__class_weight': None}",0.561721,,
+DistilBERT + Logistic Regression,"{'classifier__estimator__C': 0.1, 'classifier__estimator__class_weight': 'balanced'}",0.578709,,
+DistilBERT + Logistic Regression,"{'classifier__estimator__C': 1, 'classifier__estimator__class_weight': None}",0.553197,,
+DistilBERT + Logistic Regression,"{'classifier__estimator__C': 1, 'classifier__estimator__class_weight': 'balanced'}",0.569485,,
+DistilBERT + Linear SVC,"{'classifier__estimator__C': 0.01, 'classifier__estimator__class_weight': None}",0.548624,,
+DistilBERT + Linear SVC,"{'classifier__estimator__C': 0.01, 'classifier__estimator__class_weight': 'balanced'}",0.577062,,
+DistilBERT + Linear SVC,"{'classifier__estimator__C': 0.1, 'classifier__estimator__class_weight': None}",0.545915,,
+DistilBERT + Linear SVC,"{'classifier__estimator__C': 0.1, 'classifier__estimator__class_weight': 'balanced'}",0.568315,,
+DistilBERT + Linear SVC,"{'classifier__estimator__C': 1, 'classifier__estimator__class_weight': None}",0.544636,,
+DistilBERT + Linear SVC,"{'classifier__estimator__C': 1, 'classifier__estimator__class_weight': 'balanced'}",0.566625,,
+DeBERTa,,0.446643,2e-05,0.420643
+DeBERTa,,0.460674,3e-05,0.420864
+RoBERTa,,0.486733,2e-05,0.415798
+RoBERTa,,0.523071,3e-05,0.41064
+XLNet,,0.52996,2e-05,0.397195
+XLNet,,0.531472,3e-05,0.395692
