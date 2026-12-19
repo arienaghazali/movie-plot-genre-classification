@@ -1,0 +1,8 @@
+
+.run_artifacts/
+__pycache__/
+.ipynb_checkpoints/
+data/*.csv
+*.npz
+*.safetensors
+*.bin
