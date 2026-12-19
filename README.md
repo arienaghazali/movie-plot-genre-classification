@@ -187,7 +187,7 @@ Notebook: [notebooks/01_movie_genre_five_models.ipynb](notebooks/01_movie_genre_
 
 | # | Section | Description | Colab |
 |---|---------|-------------|-------|
-| 01 | Environment and dataset | Imports, GPU check, dataset loading, cleaning and genre normalization | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=7f716ba8) |
+| 01 | [Environment and dataset](https://colab.research.google.com/drive/12IO4ybOJoGbgLrRAeFOc3KmhjtHgtpnT#scrollTo=d65cbfae&line=2&uniqifier=1) | Imports, GPU check, dataset loading, cleaning and genre normalization | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=7f716ba8) |
 | 02 | Labels and data split | Top-5 genres, duplicate merge, 56/14/30 multilabel stratified split | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=a0afd751) |
 | 03 | Model selection | Five pipelines and the justification for each | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=507f8ec2) |
 | 04 | Training settings | Transformer settings and common evaluation functions | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=dce48af1) |
