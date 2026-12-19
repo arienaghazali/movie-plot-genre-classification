@@ -181,13 +181,24 @@ Required libraries are listed in [requirements.txt](requirements.txt).
 
 ## Notebooks
 
-| # | Notebook | Description | Colab |
-|---|----------|-------------|-------|
-| 01 | [Data Preprocessing](notebooks/01_preprocessing.ipynb) | Data cleaning and genre normalization | [Open](https://colab.research.google.com/) |
-| 02 | [Exploratory Data Analysis](notebooks/02_eda.ipynb) | Dataset exploration and visualization | [Open](https://colab.research.google.com/) |
-| 03 | [Logistic Regression](notebooks/03_logistic_regression.ipynb) | Multilabel classification using Logistic Regression | [Open](https://colab.research.google.com/) |
-| 04 | [Linear SVC](notebooks/04_linear_svc.ipynb) | Multilabel classification using Linear SVC | [Open](https://colab.research.google.com/) |
-| 05 | [Naive Bayes](notebooks/05_naive_bayes.ipynb) | Multilabel classification using Multinomial Naive Bayes | [Open](https://colab.research.google.com/) |
+## Notebooks
+
+Notebook: [notebooks/01_movie_genre_five_models.ipynb](notebooks/01_movie_genre_five_models.ipynb). Each row opens it in Colab at that section.
+
+| # | Section | Description | Colab |
+|---|---------|-------------|-------|
+| 01 | Environment and dataset | Imports, GPU check, dataset loading, cleaning and genre normalization | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=7f716ba8) |
+| 02 | Labels and data split | Top-5 genres, duplicate merge, 56/14/30 multilabel stratified split | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=a0afd751) |
+| 03 | Model selection | Five pipelines and the justification for each | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=507f8ec2) |
+| 04 | Training settings | Transformer settings and common evaluation functions | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=dce48af1) |
+| 05 | DistilBERT embeddings | Frozen DistilBERT embeddings with adaptive windowing | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=e1b90dfe) |
+| 06 | Logistic Regression and Linear SVC | Grid search over C and class weight, per-genre thresholds | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=734f8ce8) |
+| 07 | DeBERTa, RoBERTa and XLNet | End-to-end fine-tuning with learning-rate search | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=44eecb95) |
+| 08 | Model comparison | Results table, metric bar charts, per-genre F1 | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=896a3531) |
+| 09 | ROC curves | Per-genre and micro-average ROC curves | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=4d6ba7a3) |
+| 10 | Confusion matrices | Per-genre confusion matrices and classification report | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=faa13a49) |
+| 11 | Cross-validation | Three-fold CV of the selected model | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=a99ae04e) |
+| 12 | Conclusion | Findings, limitations and challenges | [Open](https://colab.research.google.com/github/YOUR_USERNAME/YOUR_REPO/blob/main/notebooks/01_movie_genre_five_models.ipynb#scrollTo=d5ad3439) |
 
 **Note:**
 For easier execution, the complete implementation
