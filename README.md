@@ -2,6 +2,16 @@
 
 STINK3024 Machine Learning — Assignment 2
 
+## Prepared By
+
+| Name | Matric No. |
+|---|---|
+| ARIENA SYAFIAH BINTI GHAZALI | 307093 |
+| KHAIRINA SAFIAH BINTI ABD RAZAK | 306832 |
+| OOI KHAR NEE | 307868 |
+
+**Prepared For:** PROF. MADYA DR. FARZANA BINTI KABIR AHMAD
+
 ## Overview and problem statement
 Predict one or more movie genres from textual plot summaries. A single movie may belong to multiple genres. Long plots, imbalanced labels and overlapping themes complicate the task.
 
@@ -27,8 +37,22 @@ flowchart TD
  H --> J[Selected-model 3-fold CV]
 ```
 
-## Dataset and split
-20,651 processed plots; drama, comedy, romance, action and thriller. Training: 11,574; validation: 2,866; test: 6,211. Validation is held out from the outer training partition. Identical plots are merged before splitting. See [data documentation](data/README.md).
+## Dataset
+
+- **Source:** Wikipedia Movie Plots Dataset, file `wikimovieplots.csv`.
+- **Size:** 34,886 original movie plots; 20,651 movie plots after preprocessing.
+- **Input:** `Plot` — textual summaries of movie storylines.
+- **Target:** `Genre` — multilabel classification of five genres: Drama, Comedy, Romance, Action and Thriller.
+
+More details in [data/README.md](data/README.md).
+
+## Models Used
+
+1. Logistic Regression – pretrained DistilBERT embeddings with Logistic Regression.
+2. Support Vector Machine (SVM) – pretrained DistilBERT embeddings with LinearSVC.
+3. DeBERTa – fine-tuned DeBERTa-v3-base for multilabel classification.
+4. RoBERTa – fine-tuned RoBERTa-base for multilabel classification.
+5. XLNet – fine-tuned XLNet-base-cased for multilabel classification.
 
 ## Text representation and model selection
 DistilBERT frozen embeddings use 512-token adaptive windows, 64-token overlap, masked mean pooling and averaging across chunks. Logistic Regression uses independent label probabilities; Linear SVC uses maximum-margin label decisions. Both use binary relevance. DeBERTa, RoBERTa and XLNet are end-to-end multilabel classifiers with 256-token truncation: contextual representations from disentangled attention, optimized BERT pretraining and permutation language modeling, respectively. The original notebook cites Shaukat et al. (2025) and Kumar et al. (2023) as background; see its model-selection section and align with the group's literature review.
@@ -68,16 +92,39 @@ Accuracy means Hamming accuracy; exact match requires every label to match. DeBE
 ## Cross-validation
 Selected LR configuration: 3-fold multilabel stratified CV on the outer training partition; Macro F1 = 0.5855 ± 0.0044 at default thresholds. It is a fixed-configuration diagnostic, not nested CV of all five tuned pipelines.
 
-## Limitations and conclusion
-The original run shows competitive LR performance despite more expensive transformer training. Performance for romance and thriller remains relatively low. Data imbalance, noisy labels, overlapping genres, 256-token truncation, shared validation tuning and limited CV constrain interpretation. Future work: longer input coverage, better label handling and broader CV. Timings exclude shared embedding extraction for LR/SVC.
+## Limitations & Future Work
 
-## Repository layout and running
-- `notebooks/00_full_original_with_outputs.ipynb`: unchanged executed submission and historical evidence. Open it to see existing outputs without training.
-- `01`: preprocessing and split; `02`: embeddings; `03–07`: one model each; `08`: comparison and selected-model CV.
-- `notebooks/common.py`: shared configuration and utilities.
-- `results/`: saved original metrics; `assets/figures/`: original figures.
+- **Class imbalance:** Drama and Comedy contain significantly more samples than Romance, Action and Thriller. Future work could explore weighted loss functions or multilabel resampling techniques.
 
-For a new run, extract/clone the entire repository, install requirements, place the CSV in data/, use a GPU for notebooks 02 and 05–07, and execute 01–07 in order with the same project root. Each notebook has a PROJECT_ROOT setting; set it to the repository directory if needed. Local intermediate files are saved in .run_artifacts; do not upload them. On Colab, keep the same filesystem/runtime or copy that folder before switching sessions; isolated notebook uploads do not share data automatically. Notebook 08 displays recorded results by default; change RECOMPUTE to True only after a new complete run. New results are written separately. The split refactor has not been trained end to end; the original executed notebook remains authoritative.
+- **Input length limitation:** DeBERTa, RoBERTa and XLNet process a maximum of 256 tokens, potentially losing important information from longer movie plots. Longer input sequences or chunk-based processing could improve text coverage.
 
-## Contributors
-Add approved group member names before submission.
+- **Overlapping genres:** Some movie plots contain similar characteristics across multiple genres, making accurate classification challenging. Label correlation modelling could improve multilabel predictions.
+
+- **Limited hyperparameter tuning:** Computational constraints restricted the number of parameter configurations and training epochs. Future experiments could explore a wider search space and longer fine-tuning.
+
+- **Limited genre coverage:** Only five major genres were selected. Future work could extend the classification to additional movie genres.
+
+- **Limited cross-validation:** Three-fold cross-validation was performed only on the selected Logistic Regression configuration. Future studies could apply cross-validation across all five models.
+
+## How to Run
+
+1. Download `wikimovieplots.csv` from the dataset source.
+2. Download or clone the repository and open the notebooks in Google Colab.
+3. Enable a **GPU runtime** for feature extraction and transformer fine-tuning.
+4. Run the notebooks in order (01 → 08):
+   - **01:** Data preprocessing and dataset splitting.
+   - **02:** DistilBERT embedding extraction.
+   - **03–04:** Logistic Regression and Linear SVC.
+   - **05–07:** DeBERTa, RoBERTa and XLNet fine-tuning.
+   - **08:** Model comparison and cross-validation.
+5. Keep the same project directory and intermediate files throughout execution.
+
+Required libraries are listed in [requirements.txt](requirements.txt).
+
+The completed notebook with original results is also available in the [notebooks](notebooks/) folder.
+
+## Results
+
+The [results/](results/) folder contains model performance metrics, hyperparameter tuning results, per-genre F1-scores and cross-validation results extracted from the completed notebook.
+
+All reported results are obtained from actual model training and evaluation. The original training outputs are preserved in the full notebook.
