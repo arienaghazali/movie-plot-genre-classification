@@ -1,2 +1,0 @@
-# Recorded experiment
-These tables are extracted from saved notebook outputs, not from a new run. Displayed numbers retain the precision available in those outputs; truncated classical parameter strings were reconstructed from the original grid and selected parameter logs. PNGs in assets/figures are original output images. The full executed notebook is archived unchanged. Fresh runs save separately to .run_artifacts; scores may differ.

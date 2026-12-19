@@ -1,6 +1,0 @@
-Model,Hamming Accuracy,Exact Match,Hamming Loss,Macro Precision,Macro Recall,Macro F1,Micro Precision,Micro Recall,Micro F1,Micro AP,Macro ROC-AUC,Micro ROC-AUC,Default Validation Macro F1,Validation Macro F1,Best Parameters,Training Seconds
-DistilBERT + Logistic Regression,0.817,0.3941,0.183,0.5325,0.7142,0.6076,0.5838,0.7695,0.6639,0.6422,0.8567,0.8602,0.5871,0.6109,"{'classifier__estimator__C': 0.01, 'classifier__estimator__class_weight': 'balanced'}",96.7917
-RoBERTa,0.8231,0.4302,0.1769,0.5522,0.6903,0.6105,0.5979,0.7534,0.6667,0.7332,0.8599,0.8881,0.5231,0.6074,{'learning_rate': 3e-05},958.8843
-XLNet,0.8301,0.4573,0.1699,0.5664,0.6577,0.6077,0.6173,0.7277,0.668,0.7238,0.8552,0.8848,0.5315,0.6055,{'learning_rate': 3e-05},1228.0982
-DeBERTa,0.8332,0.4735,0.1668,0.5702,0.6597,0.6107,0.6252,0.7242,0.671,0.7312,0.8581,0.8863,0.4607,0.6016,{'learning_rate': 3e-05},1780.5589
-DistilBERT + Linear SVC,0.8141,0.393,0.1859,0.5226,0.6903,0.5931,0.5807,0.7494,0.6544,0.6296,0.8467,0.8546,0.5771,0.5957,"{'classifier__estimator__C': 0.01, 'classifier__estimator__class_weight': 'balanced'}",239.0305
