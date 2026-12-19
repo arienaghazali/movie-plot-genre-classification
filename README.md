@@ -179,7 +179,18 @@ due to computational constraints.
 
 Required libraries are listed in [requirements.txt](requirements.txt).
 
-**Note:** For easier execution, the complete implementation
+## Notebooks
+
+| # | Notebook | Description | Colab |
+|---|----------|-------------|-------|
+| 01 | [Data Preprocessing](notebooks/01_preprocessing.ipynb) | Data cleaning and genre normalization | [Open](https://colab.research.google.com/) |
+| 02 | [Exploratory Data Analysis](notebooks/02_eda.ipynb) | Dataset exploration and visualization | [Open](https://colab.research.google.com/) |
+| 03 | [Logistic Regression](notebooks/03_logistic_regression.ipynb) | Multilabel classification using Logistic Regression | [Open](https://colab.research.google.com/) |
+| 04 | [Linear SVC](notebooks/04_linear_svc.ipynb) | Multilabel classification using Linear SVC | [Open](https://colab.research.google.com/) |
+| 05 | [Naive Bayes](notebooks/05_naive_bayes.ipynb) | Multilabel classification using Multinomial Naive Bayes | [Open](https://colab.research.google.com/) |
+
+**Note:**
+For easier execution, the complete implementation
 is available in
 [00_full_original_with_outputs.ipynb](notebooks/00_full_original_with_outputs.ipynb).
 
