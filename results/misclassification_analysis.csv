@@ -1,0 +1,6 @@
+Genre,True Positive,False Positive,False Negative,True Negative
+drama,2507,1465,381,1858
+comedy,1677,789,519,3226
+romance,472,644,339,4756
+action,571,464,225,4951
+thriller,386,639,217,4969
