@@ -10,3 +10,4 @@ accelerate
 tqdm
 ipython
 jupyter
+shap
