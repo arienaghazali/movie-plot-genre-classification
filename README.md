@@ -127,6 +127,54 @@ Accuracy means Hamming accuracy; exact match requires every label to match. DeBE
 
 ![Selected model confusion matrices](assets/figures/confusion_matrices.png)
 
+### Learning Curves
+
+Learning curves were generated for all five models to examine 
+generalization performance, overfitting, underfitting and the effect 
+of increasing training data.
+
+- Logistic Regression and Linear SVC: 25%, 50%, 75% and 100% 
+of training data.
+- DeBERTa, RoBERTa and XLNet: 25%, 50% and 100% of training data.
+- Transformer models were fine-tuned for one epoch per training 
+subset to reduce computational costs.
+
+![Learning Curves](assets/figures/learning_curves_all_models.png)
+
+| Model | Training Macro F1 | Validation Macro F1 |
+|---|---:|---:|
+| Logistic Regression | 0.6315 | 0.5871 |
+| Linear SVC | 0.6518 | 0.5771 |
+| DeBERTa | 0.4859 | 0.4498 |
+| RoBERTa | 0.5490 | 0.5079 |
+| XLNet | 0.5934 | 0.5286 |
+
+The table presents the scores obtained using 100% of the fitting 
+partition. Logistic Regression and Linear SVC showed improved 
+generalization as the training size increased. The transformer 
+models showed increasing training and validation scores, suggesting 
+potential benefits from additional training data and longer 
+fine-tuning.
+
+These learning curves use default classification thresholds and 
+should not be interpreted as final tuned-model performance.
+
+### Feature Importance Analysis
+
+Feature importance analysis was performed using the mean absolute 
+standardized coefficients of Logistic Regression across the five 
+movie genres.
+
+![Feature Importance](assets/figures/feature_importance.png)
+
+The plot presents the top 15 most influential DistilBERT embedding 
+dimensions. Dimension 759 recorded the highest mean absolute 
+coefficient of 0.1422.
+
+However, embedding dimensions do not directly represent specific 
+words or semantic concepts, making their interpretation more 
+challenging than traditional word-based features.
+
 ## Cross-Validation
 
 Three-fold multilabel stratified cross-validation was
