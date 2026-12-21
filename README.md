@@ -225,20 +225,14 @@ due to computational constraints.
 
 ## How to Run
 
-1. Download `wikimovieplots.csv` from the dataset source.
-2. Download or clone the repository and open the notebooks in Google Colab.
-3. Enable a **GPU runtime** for feature extraction and transformer fine-tuning.
-4. Run the notebooks in order (01 → 08):
-   - **01:** Data preprocessing and dataset splitting.
-   - **02:** DistilBERT embedding extraction.
-   - **03–04:** Logistic Regression and Linear SVC.
-   - **05–07:** DeBERTa, RoBERTa and XLNet fine-tuning.
-   - **08:** Model comparison and cross-validation.
-5. Keep the same project directory and intermediate files throughout execution.
-
-[Open in Google Colab](https://colab.research.google.com/github/arienaghazali/movie-plot-genre-classification/blob/main/notebooks/Assignment_2_ML_Movie_Plots.ipynb)
-The completed experimental results can be viewed
-directly on GitHub without retraining the models.
+1. Download the dataset from the source provided in the Dataset section.
+2. Rename the dataset file to `wikimovieplots.csv`.
+3. Open the notebooks in Google Colab using either option:
+   - **Complete notebook:** `Assignment_2_ML_Movie_Plots.ipynb`
+   - **Individual notebooks:** Run notebooks 01–08 in sequential order.
+4. Set the runtime type to GPU, especially for transformer-based models.
+5. Upload the required dataset and intermediate files as requested by each notebook.
+6. Run all cells sequentially from top to bottom.
 
 Required libraries are listed in [requirements.txt](requirements.txt).
 
@@ -260,8 +254,7 @@ Notebook: [Assignment_2_ML_Movie_Plots.ipynb](notebooks/Assignment_2_ML_Movie_Pl
 | 10 | [ROC curves](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=4d6ba7a3) | Per-genre and micro-average ROC curves | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=4d6ba7a3) |
 | 11 | [Confusion matrices](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=faa13a49) | Per-genre confusion matrices and classification report | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=faa13a49) |
 | 12 | [Actual vs predicted genres](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=5dfa4cf2) | Side-by-side actual and predicted label sets on the test set | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=5dfa4cf2) |
-| 13 | [Learning curves](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) | Learning curves using 25%, 50%, 75% and 100% of training data for Logistic Regression and Linear SVC,
-and 25%, 50% and 100% for DeBERTa, RoBERTa and XLNet. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) |
+| 13 | [Learning curves](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) | Learning curves for all five models using 25%, 50%, 75% and 100% of training samples for classical classifiers, and 25%, 50% and 100% for transformer models. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) |
 | 14 | [SHAP feature importance](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=1H-0RckOpWB_) | Global and per-genre SHAP importance for Logistic Regression | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=1H-0RckOpWB_) |
 | 15 | [Misclassification analysis](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=JSKJ51A4LymO) | False positives and false negatives per genre | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=JSKJ51A4LymO) |
 | 16 | [Cross-validation](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=a99ae04e) | Three-fold iterative stratified CV of the selected model | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=a99ae04e) |
