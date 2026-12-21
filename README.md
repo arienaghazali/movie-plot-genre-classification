@@ -236,14 +236,15 @@ due to computational constraints.
    - **08:** Model comparison and cross-validation.
 5. Keep the same project directory and intermediate files throughout execution.
 
+[Open in Google Colab](https://colab.research.google.com/github/arienaghazali/movie-plot-genre-classification/blob/main/notebooks/Assignment_2_ML_Movie_Plots.ipynb)
+The completed experimental results can be viewed
+directly on GitHub without retraining the models.
+
 Required libraries are listed in [requirements.txt](requirements.txt).
 
 ## Notebooks
 
-Notebook: [notebooks/01_movie_genre_five_models.ipynb](notebooks/01_movie_genre_five_models.ipynb). Each row opens it in Colab at that section.
-
-[Open in Google Colab](https://colab.research.google.com/github/arienaghazali/movie-plot-genre-classification/blob/main/notebooks/Assignment_2_ML_Movie_Plots.ipynb)
-
+Notebook: [Assignment_2_ML_Movie_Plots.ipynb](notebooks/Assignment_2_ML_Movie_Plots.ipynb)
 
 | # | Section | Description | Colab |
 |---|---------|-------------|-------|
@@ -259,17 +260,17 @@ Notebook: [notebooks/01_movie_genre_five_models.ipynb](notebooks/01_movie_genre_
 | 10 | [ROC curves](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=4d6ba7a3) | Per-genre and micro-average ROC curves | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=4d6ba7a3) |
 | 11 | [Confusion matrices](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=faa13a49) | Per-genre confusion matrices and classification report | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=faa13a49) |
 | 12 | [Actual vs predicted genres](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=5dfa4cf2) | Side-by-side actual and predicted label sets on the test set | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=5dfa4cf2) |
-| 13 | [Learning curves](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) | Learning curves for all five models at 25/50/75/100% of training data | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) |
+| 13 | [Learning curves](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) | Learning curves using 25%, 50%, 75% and 100% of training data for Logistic Regression and Linear SVC,
+and 25%, 50% and 100% for DeBERTa, RoBERTa and XLNet. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=AouadMvVLSym) |
 | 14 | [SHAP feature importance](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=1H-0RckOpWB_) | Global and per-genre SHAP importance for Logistic Regression | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=1H-0RckOpWB_) |
 | 15 | [Misclassification analysis](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=JSKJ51A4LymO) | False positives and false negatives per genre | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=JSKJ51A4LymO) |
 | 16 | [Cross-validation](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=a99ae04e) | Three-fold iterative stratified CV of the selected model | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=a99ae04e) |
 | 17 | [Export results](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=e249a942) | Comparison, per-genre F1, tuning log and CV tables as CSV | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=e249a942) |
 | 18 | [Conclusion](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=d5ad3439) | Findings, limitations, challenges and future work | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1FtbZ-_gqvjUO9GdcIocdQyQ7wdwf-PG1#scrollTo=d5ad3439) |
 
-**Note:**
-For easier execution, the complete implementation
-is available in
-[00_full_original_with_outputs.ipynb](notebooks/00_full_original_with_outputs.ipynb).
+**Note:** 
+The complete implementation is available in
+[Assignment_2_ML_Movie_Plots.ipynb](notebooks/Assignment_2_ML_Movie_Plots.ipynb).
 
 The notebook contains all training procedures, evaluation
 metrics and visualizations from the completed experiment.
@@ -278,6 +279,6 @@ without retraining the models.
 
 ## Output Files
 
-The [results/](results/) folder contains model performance metrics, hyperparameter tuning results, per-genre F1-scores and cross-validation results extracted from the completed notebook.
+The [results/](results/) folder contains model performance metrics, hyperparameter tuning results, per-genre F1-scores, cross-validation results, learning curve results, misclassification analysis and SHAP feature importance results extracted from the completed notebook.
 
 All reported results are obtained from actual model training and evaluation. The original training outputs are preserved in the full notebook.
