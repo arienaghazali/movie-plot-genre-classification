@@ -159,21 +159,32 @@ fine-tuning.
 These learning curves use default classification thresholds and 
 should not be interpreted as final tuned-model performance.
 
-### Feature Importance Analysis
+### SHAP Feature Importance Analysis
 
-Feature importance analysis was performed using the mean absolute 
-standardized coefficients of Logistic Regression across the five 
-movie genres.
+SHAP LinearExplainer was applied to the selected
+DistilBERT + Logistic Regression configuration using
+100 training samples as background data and 200 test
+samples.
 
-![Feature Importance](assets/figures/feature_importance.png)
+#### Global Feature Importance
 
-The plot presents the top 15 most influential DistilBERT embedding 
-dimensions. Dimension 759 recorded the highest mean absolute 
-coefficient of 0.1422.
+![Global SHAP Feature Importance](assets/figures/shap_global_feature_importance.png)
 
-However, embedding dimensions do not directly represent specific 
-words or semantic concepts, making their interpretation more 
-challenging than traditional word-based features.
+Dimension 759 recorded the highest global mean absolute
+SHAP value of 0.1139, followed by Dimension 390 (0.1020)
+and Dimension 442 (0.0955).
+
+#### Per-Genre Feature Importance
+
+![Per-Genre SHAP Feature Importance](assets/figures/shap_feature_importance_by_genre.png)
+
+The plots identify the ten most influential embedding
+dimensions for each of the five movie genres.
+
+Higher mean absolute SHAP values indicate greater
+contributions to the model output. However, embedding
+dimensions do not directly represent specific words
+or semantic concepts.
 
 ## Cross-Validation
 
@@ -230,6 +241,9 @@ Required libraries are listed in [requirements.txt](requirements.txt).
 ## Notebooks
 
 Notebook: [notebooks/01_movie_genre_five_models.ipynb](notebooks/01_movie_genre_five_models.ipynb). Each row opens it in Colab at that section.
+
+[Open in Google Colab](https://colab.research.google.com/github/arienaghazali/movie-plot-genre-classification/blob/main/notebooks/Assignment_2_ML_Movie_Plots.ipynb)
+
 
 | # | Section | Description | Colab |
 |---|---------|-------------|-------|
